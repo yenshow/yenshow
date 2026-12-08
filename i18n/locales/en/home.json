@@ -94,6 +94,71 @@
       "cta": "Explore Our Solutions"
     },
     "intro": {
+      "experience": {
+        "title": "From entrance to control room",
+        "description": "Pick a floor to preview how parking, access and CCTV connect.",
+        "hub_link": "Explore the interactive center",
+        "select_zone": "Choose a building area",
+        "select_scenario": "Choose a scenario",
+        "sequence": "Event sequence",
+        "outcome_label": "Outcome",
+        "zones": {
+          "parking": {
+            "label": "Garage entrance",
+            "link": "Try parking management",
+            "scenarios": {
+              "allow": {
+                "chip": "Allowlist entry",
+                "title": "Allowlisted vehicle entry",
+                "steps": ["Read the plate and check the allowlist", "Open the barrier after verifying access", "Send the entry record to monitoring"],
+                "outcome": "Vehicle enters; staff can look up plate and time."
+              },
+              "deny": {
+                "chip": "Unknown plate",
+                "title": "Unregistered vehicle blocked",
+                "steps": ["Read the plate with no matching record", "Keep the barrier closed and show a reject alert", "Send the reject event to monitoring"],
+                "outcome": "Vehicle blocked; staff can review the reject record."
+              }
+            }
+          },
+          "access": {
+            "label": "Reception lobby",
+            "link": "Try access control",
+            "scenarios": {
+              "grant": {
+                "chip": "Authorized entry",
+                "title": "Authorized person enters",
+                "steps": ["Read the face or credential at the entrance", "Release the lock after a successful match", "Send the passage record to monitoring"],
+                "outcome": "Person enters; staff can look up time and door zone."
+              },
+              "deny": {
+                "chip": "Unauthorized block",
+                "title": "Unauthorized person blocked",
+                "steps": ["Read the face or credential at the entrance", "Keep the door locked after a failed match", "Send the reject event to monitoring"],
+                "outcome": "Door stays closed; staff can review the deny reason."
+              }
+            }
+          },
+          "cctv": {
+            "label": "Control room",
+            "link": "Try CCTV monitoring",
+            "scenarios": {
+              "alert": {
+                "chip": "Alert live view",
+                "title": "Open live cameras from an alert",
+                "steps": ["Garage equipment reports an alert", "Monitoring marks the event location", "Open the live camera for that lane"],
+                "outcome": "Location and live view found from the same alert."
+              },
+              "playback": {
+                "chip": "Playback path",
+                "title": "Replay footage for an event",
+                "steps": ["Select an access or alert event", "Highlight the matching camera and time range", "Play the recorded clip for that window"],
+                "outcome": "Event and footage lined up to confirm what happened."
+              }
+            }
+          }
+        }
+      },
       "yscp": {
         "title": "YSCentral Professional",
         "tags": {
@@ -114,18 +179,18 @@
         }
       },
       "platforms": {
-        "heading": "Smart Management Platforms",
-        "subheading": "From construction sites to communities—one platform integrates every critical system for simpler, more reliable management",
+        "heading": "Building and site management platforms",
+        "subheading": "YSOP supports building and community operations. YSOS is designed for active construction sites.",
         "ysop": {
           "badge": "Smart Building",
           "title": "YSOP",
-          "description": "Unify access control, utilities, and safety for simpler, more reliable community operations",
+          "description": "Manage building access, utilities and safety alerts in one place for day-to-day property operations.",
           "cta": "Explore YSOP"
         },
         "ysos": {
           "badge": "Smart Construction",
           "title": "YSOS",
-          "description": "One platform for people, vehicles, environment, and video—simpler, more reliable site management",
+          "description": "Track site access, vehicles, environmental readings and camera feeds in one place.",
           "cta": "Explore YSOS"
         }
       },
