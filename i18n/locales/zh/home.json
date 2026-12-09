@@ -128,9 +128,9 @@
     },
     "intro": {
       "experience": {
-        "title": "從入口到管理室",
-        "description": "點選樓層，預覽停車、門禁與監控如何串接。",
-        "hub_link": "進入互動中心",
+        "title": "現場情境怎麼串接",
+        "description": "點選樓層，預覽停車、門禁與監控如何連動，再打開完整示範。",
+        "hub_link": "開啟互動示範",
         "select_zone": "選擇樓層或區域",
         "select_scenario": "選擇情境",
         "sequence": "事件處理流程",
@@ -193,7 +193,57 @@
         }
       },
       "yscp": {
+        "heading": "公司服務與整合項目",
+        "name": "YSCentral Professional（YSCP）",
         "title": "YSCentral Professional",
+        "lead": "從出入口、影像監控到設備告警，遠岫依現場需求規劃可整合的項目。下方可依場域選擇對應的管理平台。",
+        "groups": {
+          "video": {
+            "title": "影像與監控",
+            "purpose": "巡查或接獲通報時，要看哪些畫面與分析結果。",
+            "items": {
+              "cctv": "CCTV 影像監控",
+              "cctv_aria": "進入 CCTV 互動試算",
+              "analytics": "智慧分析"
+            }
+          },
+          "access": {
+            "title": "門禁與人車管理",
+            "purpose": "盤點出入口，串接人臉、車牌、訪客與對講流程。",
+            "items": {
+              "face": "人臉門禁",
+              "face_aria": "進入人臉門禁互動規劃",
+              "parking": "車牌與停車",
+              "parking_aria": "進入車牌與停車管理",
+              "visitor": "智慧訪客",
+              "visitor_aria": "進入智慧訪客管理",
+              "intercom": "可視對講",
+              "intercom_aria": "進入可視對講",
+              "attendance": "考勤管理"
+            }
+          },
+          "equipment": {
+            "title": "設備與告警",
+            "purpose": "把設備狀態、環境數值與警報集中，方便值班確認。",
+            "items": {
+              "status": "設備狀態",
+              "status_aria": "前往 YSOP 中央管理平台",
+              "environment": "環境監測",
+              "environment_aria": "前往 YSOS 工地管理平台",
+              "alarm": "警報",
+              "alarm_aria": "前往 YSOP 中央管理平台"
+            }
+          },
+          "presentation": {
+            "title": "管理與資訊呈現",
+            "purpose": "管理端匯整資料，現場看板呈現需要的營運資訊。",
+            "items": {
+              "platform": "中央管理平台",
+              "platform_aria": "進入中央管理平台互動",
+              "signage": "數位看板"
+            }
+          }
+        },
         "tags": {
           "integration": "整合性",
           "security": "安全性",
@@ -212,19 +262,21 @@
         }
       },
       "platforms": {
-        "heading": "建築與工地管理平台",
-        "subheading": "YSOP 面向建築與社區營運，YSOS 面向施工現場管理。",
+        "heading": "依場域選擇管理平台",
+        "subheading": "物業與社區用 YSOP，工地現場用 YSOS。點進產品頁，可看到值班與收工時實際使用的畫面。",
         "ysop": {
+          "field": "大樓與社區",
           "badge": "智慧建築",
           "title": "YSOP",
-          "description": "集中管理人車進出、水電設備與安全告警，協助物業掌握建築日常營運。",
-          "cta": "了解 YSOP"
+          "description": "適合物業、總務與保全。集中查人車進出，並掌握已接入的水電設備與安全告警。",
+          "cta": "查看大樓情境"
         },
         "ysos": {
+          "field": "施工現場",
           "badge": "智慧工地",
           "title": "YSOS",
-          "description": "集中掌握人車進出、環境監測與監控影像，協助工務團隊追蹤現場狀況。",
-          "cta": "了解 YSOS"
+          "description": "適合工務與工地管理。確認在場人數，並查看人車進出、環境數值與監控影像。",
+          "cta": "查看工地情境"
         }
       },
       "services": {

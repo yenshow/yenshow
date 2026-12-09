@@ -9,6 +9,7 @@ export const usePlatformList = () => {
 			const product = platformProducts[slug];
 			return {
 				slug,
+				field: t(`home.intro.platforms.${slug}.field`),
 				title: t(`platform.${slug}.title`),
 				description: t(`home.intro.platforms.${slug}.description`),
 				cta: t(`home.intro.platforms.${slug}.cta`),

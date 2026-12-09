@@ -1,166 +1,252 @@
 <template>
 	<article
 		id="yscp-article"
-		ref="section"
-		class="yscp-section container relative mx-auto flex min-h-screen flex-col items-center justify-center gap-12 px-5 py-12 md:px-8 md:py-16 lg:flex-row"
+		class="yscp-section container relative mx-auto max-w-6xl px-5 md:px-8"
 		aria-labelledby="home-yscp-heading"
 	>
-		<div class="yscp-text relative z-10 flex min-w-0 flex-col gap-6">
-			<h2 id="home-yscp-heading" class="product-title text-[24px] font-bold md:text-[36px] lg:text-[48px]">
-				{{ t("home.intro.yscp.title") }}
-			</h2>
-			<div class="title-decoration h-[3px] w-4/5 origin-left bg-gradient-to-r from-primary to-transparent" aria-hidden="true"></div>
+		<header class="mx-auto max-w-3xl text-center">
+			<p class="yscp-name">{{ t("home.intro.yscp.name") }}</p>
+			<h2 id="home-yscp-heading" class="yscp-heading">{{ t("home.intro.yscp.heading") }}</h2>
+			<p class="yscp-lead">{{ t("home.intro.yscp.lead") }}</p>
+		</header>
 
-			<ul class="flex flex-wrap gap-2" role="list">
-				<li v-for="tag in tags" :key="tag" class="feature-tag">{{ t(`home.intro.yscp.tags.${tag}`) }}</li>
-			</ul>
-
-			<p class="yscp-subtitle text-xs opacity-80 md:text-base lg:text-2xl">
-				{{ t("home.intro.yscp.subtitle") }}<br />
-				{{ t("home.intro.yscp.subtitle_br") }}
-			</p>
-
-			<p class="benefit-section relative pl-4 text-base md:text-2xl lg:text-4xl">
-				{{ t("home.intro.yscp.benefit1") }}<br />
-				{{ t("home.intro.yscp.benefit2") }}<br />
-				{{ t("home.intro.yscp.benefit3") }}
-			</p>
-		</div>
-
-		<ol class="feature-circles relative isolate grid shrink-0 grid-cols-2" :class="{ 'waves-playing': wavesPlaying }">
-			<li
-				v-for="(feature, index) in features"
-				:key="feature.key"
-				class="yscp-circle col-span-2 flex aspect-square w-[135px] flex-col items-center justify-center rounded-full text-center font-bold shadow-lg min-[360px]:w-[150px] sm:w-[200px] md:w-[300px]"
-				:class="feature.position"
-			>
-				<span class="text-[18px] opacity-80 sm:text-[24px] md:text-[36px]" aria-hidden="true">0{{ index + 1 }}</span>
-				<span class="max-w-[85%] text-[12px] sm:text-[16px] md:text-[24px]">{{ t(`home.intro.yscp.features.${feature.key}`) }}</span>
+		<ol class="yscp-groups" role="list">
+			<li v-for="(group, index) in capabilityGroups" :key="group.id" class="yscp-group">
+				<div class="yscp-group-index" aria-hidden="true">{{ String(index + 1).padStart(2, "0") }}</div>
+				<div>
+					<h3 class="yscp-group-title">{{ group.title }}</h3>
+					<p class="yscp-group-purpose">{{ group.purpose }}</p>
+					<ul class="yscp-items" role="list">
+						<li v-for="item in group.items" :key="item.label">
+							<NuxtLink
+								v-if="item.to"
+								:to="item.to"
+								class="yscp-item-link"
+								:aria-label="item.ariaLabel || item.label"
+							>
+								{{ item.label }}
+							</NuxtLink>
+							<span v-else class="yscp-item-text">{{ item.label }}</span>
+						</li>
+					</ul>
+				</div>
 			</li>
 		</ol>
 	</article>
 </template>
 
 <script setup>
-import { inject, onMounted, onBeforeUnmount, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 const { t } = useI18n();
-const scrollAnimation = inject("scrollAnimation", null);
-const tags = ["integration", "security", "performance", "usability"];
-const features = [
-	{ key: "central_management", position: "col-start-2 -ml-[15px] sm:-ml-[25px] md:ml-0" },
-	{ key: "software_hardware_integration", position: "col-start-1 -mt-[75px] ml-[5px] sm:-mt-[100px] md:-mt-[150px] md:ml-[75px]" },
-	{ key: "complete_solution", position: "col-start-2 -ml-[15px] -mt-[95px] sm:-ml-[25px] sm:-mt-[125px] md:-mt-[175px]" }
-];
+const localePath = useLocalePath();
 
-const section = ref(null);
-const wavesPlaying = ref(false);
-let animation;
-
-onMounted(async () => {
-	if (!scrollAnimation || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-	const { ScrollTrigger } = await scrollAnimation.initScrollPlugins();
-	const element = section.value;
-	if (!element || !ScrollTrigger) return;
-
-	const { gsap } = scrollAnimation;
-	const select = gsap.utils.selector(element);
-	animation = gsap.context(() => {
-		gsap.timeline({
-			scrollTrigger: {
-				trigger: element,
-				start: "top 75%",
-				toggleActions: "play none none none",
-				onToggle: ({ isActive }) => { wavesPlaying.value = isActive; }
+/** 僅連到實際存在的頁面路徑，不加不存在的 hash 錨點 */
+const capabilityGroups = computed(() => [
+	{
+		id: "video",
+		title: t("home.intro.yscp.groups.video.title"),
+		purpose: t("home.intro.yscp.groups.video.purpose"),
+		items: [
+			{
+				label: t("home.intro.yscp.groups.video.items.cctv"),
+				to: localePath("/interactive/cctv"),
+				ariaLabel: t("home.intro.yscp.groups.video.items.cctv_aria")
+			},
+			{ label: t("home.intro.yscp.groups.video.items.analytics") }
+		]
+	},
+	{
+		id: "access",
+		title: t("home.intro.yscp.groups.access.title"),
+		purpose: t("home.intro.yscp.groups.access.purpose"),
+		items: [
+			{
+				label: t("home.intro.yscp.groups.access.items.face"),
+				to: localePath("/interactive/access"),
+				ariaLabel: t("home.intro.yscp.groups.access.items.face_aria")
+			},
+			{
+				label: t("home.intro.yscp.groups.access.items.parking"),
+				to: localePath("/interactive/parking"),
+				ariaLabel: t("home.intro.yscp.groups.access.items.parking_aria")
+			},
+			{
+				label: t("home.intro.yscp.groups.access.items.visitor"),
+				to: localePath("/interactive/visitor"),
+				ariaLabel: t("home.intro.yscp.groups.access.items.visitor_aria")
+			},
+			{
+				label: t("home.intro.yscp.groups.access.items.intercom"),
+				to: localePath("/interactive/intercom"),
+				ariaLabel: t("home.intro.yscp.groups.access.items.intercom_aria")
+			},
+			{ label: t("home.intro.yscp.groups.access.items.attendance") }
+		]
+	},
+	{
+		id: "equipment",
+		title: t("home.intro.yscp.groups.equipment.title"),
+		purpose: t("home.intro.yscp.groups.equipment.purpose"),
+		items: [
+			{
+				label: t("home.intro.yscp.groups.equipment.items.status"),
+				to: localePath("/products/ysop"),
+				ariaLabel: t("home.intro.yscp.groups.equipment.items.status_aria")
+			},
+			{
+				label: t("home.intro.yscp.groups.equipment.items.environment"),
+				to: localePath("/products/ysos"),
+				ariaLabel: t("home.intro.yscp.groups.equipment.items.environment_aria")
+			},
+			{
+				label: t("home.intro.yscp.groups.equipment.items.alarm"),
+				to: localePath("/products/ysop"),
+				ariaLabel: t("home.intro.yscp.groups.equipment.items.alarm_aria")
 			}
-		})
-			.from(select(".yscp-text"), { opacity: 0, y: 36, duration: 0.85, ease: "power2.out" })
-			.from(select(".title-decoration"), { scaleX: 0, duration: 0.65, ease: "power2.out" }, 0.15)
-			.from(select(".feature-tag"), { opacity: 0, y: 14, duration: 0.5, stagger: 0.08, ease: "back.out(1.5)" }, 0.25)
-			.from(select(".yscp-circle"), { opacity: 0, scale: 0.7, y: 30, duration: 0.8, stagger: 0.22, ease: "elastic.out(1, 0.75)" }, 0.25);
-	}, element);
-});
-
-onBeforeUnmount(() => animation?.revert());
+		]
+	},
+	{
+		id: "presentation",
+		title: t("home.intro.yscp.groups.presentation.title"),
+		purpose: t("home.intro.yscp.groups.presentation.purpose"),
+		items: [
+			{
+				label: t("home.intro.yscp.groups.presentation.items.platform"),
+				to: localePath("/interactive/platform"),
+				ariaLabel: t("home.intro.yscp.groups.presentation.items.platform_aria")
+			},
+			{ label: t("home.intro.yscp.groups.presentation.items.signage") }
+		]
+	}
+]);
 </script>
 
 <style scoped>
 .yscp-section {
+	--yscp-accent: #b91c1c;
+	--yscp-ink: #182e2b;
+	--yscp-muted: #435e59;
 	scroll-margin-top: 1rem;
 }
 
-.product-title {
-	color: #dd1c1c;
-	text-shadow: 0 0 5px #dd1c1c4d;
+.yscp-name {
+	display: inline-block;
+	border-bottom: 2px solid color-mix(in srgb, var(--yscp-accent) 55%, transparent);
+	padding-bottom: 0.35rem;
+	color: var(--yscp-accent);
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
 }
 
-.feature-tag {
-	padding: 4px 10px;
-	border-radius: 20px;
-	background: linear-gradient(135deg, #dd1c1c, #9e0e0e);
-	box-shadow: 0 2px 4px #dd1c1c4d;
-	color: #fff;
-	font-weight: 600;
+.yscp-heading {
+	margin-top: 0.85rem;
+	color: var(--yscp-ink);
+	font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+	font-weight: 800;
+	line-height: 1.25;
 }
 
-.benefit-section::before {
-	position: absolute;
-	inset: 0.4em auto auto -0.3rem;
-	width: 5px;
-	height: 80%;
-	background: linear-gradient(#dd1c1c, transparent);
-	content: "";
+.yscp-lead {
+	margin: 0.9rem auto 0;
+	max-width: 40rem;
+	color: var(--yscp-muted);
+	font-size: clamp(1rem, 1.6vw, 1.2rem);
+	line-height: 1.7;
 }
 
-.yscp-circle {
-	position: relative;
-	z-index: 1;
-	background: radial-gradient(closest-side, #d9d9d9, #fff);
-	color: #212a37;
+.yscp-groups {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.85rem;
+	margin: 2.5rem 0 0;
+	padding: 0;
+	list-style: none;
 }
 
-.feature-circles::before,
-.feature-circles::after {
-	position: absolute;
-	inset: 3%;
-	border: 1px solid #dd1c1c50;
-	border-radius: 50%;
-	opacity: 0;
-	pointer-events: none;
-	content: "";
-}
-
-.feature-circles.waves-playing::before,
-.feature-circles.waves-playing::after {
-	animation: yscp-wave 6s linear infinite both;
-}
-
-.feature-circles.waves-playing::after {
-	animation-delay: 3s;
-}
-
-@keyframes yscp-wave {
-	0% { transform: scale(0.55); opacity: 0.65; }
-	66%, 100% { transform: scale(1.2); opacity: 0; }
-}
-
-@media (max-width: 639px) {
-	.feature-tag {
-		padding: 3px 8px;
-		font-size: 0.75rem;
-	}
-
-	.benefit-section::before {
-		inset-inline-start: 0;
-		width: 3px;
+@media (min-width: 768px) {
+	.yscp-groups {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem 1.15rem;
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.feature-circles.waves-playing::before,
-	.feature-circles.waves-playing::after {
-		animation: none;
-	}
+.yscp-group {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.9rem 1rem;
+	align-items: start;
+	padding: 1.15rem 1.2rem;
+	border: 1px solid color-mix(in srgb, var(--yscp-ink) 10%, transparent);
+	border-left: 3px solid var(--yscp-accent);
+	border-radius: 0.85rem;
+	background: color-mix(in srgb, white 88%, #e8f2ea);
+}
+
+.yscp-group-index {
+	min-width: 2.25rem;
+	color: var(--yscp-accent);
+	font-size: 1.05rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	line-height: 1.2;
+}
+
+.yscp-group-title {
+	margin: 0;
+	color: var(--yscp-ink);
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+.yscp-group-purpose {
+	margin: 0.4rem 0 0;
+	color: var(--yscp-muted);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.yscp-items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	margin: 0.85rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.yscp-item-link,
+.yscp-item-text {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.35rem 0.7rem;
+	border-radius: 999px;
+	font-size: 0.8125rem;
+	line-height: 1.3;
+}
+
+.yscp-item-text {
+	background: color-mix(in srgb, var(--yscp-ink) 6%, white);
+	color: var(--yscp-muted);
+}
+
+.yscp-item-link {
+	border: 1px solid color-mix(in srgb, var(--yscp-ink) 12%, transparent);
+	background: white;
+	color: var(--yscp-ink);
+	text-decoration: none;
+}
+
+.yscp-item-link:hover,
+.yscp-item-link:focus-visible {
+	border-color: color-mix(in srgb, var(--yscp-accent) 40%, transparent);
+	background: color-mix(in srgb, var(--yscp-accent) 8%, white);
+	color: var(--yscp-accent);
+	outline: none;
+}
+
+.yscp-item-link:focus-visible {
+	box-shadow: 0 0 0 2px white, 0 0 0 4px color-mix(in srgb, var(--yscp-accent) 55%, transparent);
 }
 </style>

@@ -120,7 +120,7 @@ const zoneList = [
 	{
 		id: "access",
 		floor: "1F",
-		x: 78,
+		x: 68,
 		y: 58,
 		floors: ["access", "access", "cctv"],
 		scenarios: [{ id: "grant" }, { id: "deny" }]
@@ -160,13 +160,14 @@ const handleSelectZone = (id) => {
 .building-showcase {
 	width: min(calc(100% - clamp(1.5rem, 4vw, 3.5rem)), 92rem);
 	margin-inline: auto;
+	padding-inline: 0;
 	scroll-margin-top: 1.5rem;
 }
 
 .showcase-heading {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: end;
+	align-items: start;
 	justify-content: space-between;
 	gap: 0.75rem 1.5rem;
 	margin-bottom: clamp(0.85rem, 2vw, 1.35rem);
@@ -358,6 +359,7 @@ const handleSelectZone = (id) => {
 	flex: 1;
 	flex-direction: column;
 	gap: 0.85rem;
+	min-width: 0;
 	padding: clamp(1rem, 2.2vw, 1.5rem);
 }
 

@@ -2,41 +2,49 @@
 	<NuxtLink
 		:to="to"
 		:class="[
-			'group relative flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1',
+			'group relative flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
 			variant === 'dark'
-				? 'rounded-xl bg-sky-800/30 border border-sky-600/30 hover:border-sky-400/50 hover:bg-sky-800/50 hover:shadow-xl'
-				: 'rounded-2xl border border-slate-200 bg-white shadow-md hover:shadow-xl'
+				? 'rounded-xl border border-sky-600/30 bg-sky-800/30 hover:border-sky-400/50 hover:bg-sky-800/50 hover:shadow-xl focus-visible:outline-sky-300'
+				: 'rounded-2xl border border-slate-200 bg-white shadow-md hover:shadow-xl focus-visible:outline-slate-400'
 		]"
 		:aria-label="cta"
 	>
-		<div :class="['h-2 w-full bg-gradient-to-r shrink-0', accent]" aria-hidden="true" />
+		<div :class="['h-2 w-full shrink-0 bg-gradient-to-r', accent]" aria-hidden="true" />
 
 		<div
 			:class="[
-				'relative w-full overflow-hidden shrink-0',
-				variant === 'dark' ? 'bg-slate-900/40 border-b border-sky-600/20' : 'bg-slate-50 border-b border-slate-100'
+				'relative aspect-[16/10] w-full shrink-0 overflow-hidden',
+				variant === 'dark' ? 'border-b border-sky-600/20 bg-slate-900/40' : 'border-b border-slate-100 bg-slate-50'
 			]"
 		>
 			<img
 				:src="image"
 				:alt="title"
-				class="w-full h-56 sm:h-64 md:h-72 object-contain object-center p-3 md:p-4 transition-transform duration-300 group-hover:scale-[1.02]"
+				class="h-full w-full object-contain object-center p-3 transition-transform duration-300 group-hover:scale-[1.02] md:p-4"
 				loading="lazy"
 			/>
 		</div>
 
-		<div :class="['flex flex-col flex-1', variant === 'dark' ? 'p-5' : 'p-6 md:p-8']">
+		<div :class="['flex flex-1 flex-col', variant === 'dark' ? 'p-5' : 'p-6 md:p-8']">
+			<p
+				:class="[
+					'mb-1.5 text-sm font-semibold md:mb-2 md:text-base',
+					variant === 'dark' ? 'text-sky-300' : linkClass
+				]"
+			>
+				{{ field }}
+			</p>
 			<h4
 				:class="[
-					'font-bold mb-2 md:mb-3 leading-snug',
-					variant === 'dark' ? 'text-lg text-white' : 'text-2xl md:text-3xl text-slate-800'
+					'mb-2 font-bold leading-snug md:mb-3',
+					variant === 'dark' ? 'text-lg text-white' : 'text-2xl text-slate-800 md:text-3xl'
 				]"
 			>
 				{{ title }}
 			</h4>
 			<p
 				:class="[
-					'text-sm md:text-base leading-relaxed flex-1',
+					'flex-1 text-sm leading-relaxed md:text-base',
 					variant === 'dark' ? 'text-sky-100/80' : 'text-slate-600'
 				]"
 			>
@@ -44,7 +52,7 @@
 			</p>
 			<span
 				:class="[
-					'inline-flex items-center gap-2 font-medium text-sm md:text-base mt-4 md:mt-6 group-hover:gap-3 transition-all',
+					'mt-4 inline-flex items-center gap-2 text-sm font-medium transition-all group-hover:gap-3 md:mt-6 md:text-base',
 					variant === 'dark' ? 'text-sky-300 group-hover:text-white' : linkClass
 				]"
 			>
@@ -60,6 +68,7 @@
 <script setup>
 defineProps({
 	to: { type: String, required: true },
+	field: { type: String, required: true },
 	title: { type: String, required: true },
 	description: { type: String, required: true },
 	cta: { type: String, required: true },

@@ -10,6 +10,9 @@
     "poc_cta": {
       "contact_label": "Book a demo & POC assessment"
     },
+    "demo_cta": "Book a demo",
+    "back_to_platforms": "Back to platform choice",
+    "work_scenario_note": "Numbers and statuses in screenshots are examples.",
     "external_link_label": "Open platform",
     "external_link_aria": "Open {name} online platform (opens in new tab)",
     "features": {
@@ -36,7 +39,22 @@
       "shortTitle": "YSOP",
       "title": "YSOP Integrated Management Platform",
       "subtitle": "Unify access control, utilities, and safety for simpler, more reliable community operations",
+      "hero_title": "On duty: people, vehicles, equipment, and alerts in one view",
+      "hero_subtitle": "Centralize access, utility status, and safety alerts so property teams can find data during rounds, incident response, or shift handovers.",
       "tagline": "Four modules on one platform with cross-system event search—from field data to management decisions",
+      "work_scenario": {
+        "heading": "On duty: which equipment needs attention?",
+        "steps": [
+          "Check equipment status markers on the floor plan",
+          "Compare floor status in the monitoring panel",
+          "When a floor shows an anomaly, review pump and water-level details"
+        ],
+        "annotations": {
+          "floor_markers": "Floor plan markers: B1F pump status normal",
+          "monitor_panel": "Monitoring center: check equipment by floor",
+          "rf_alert": "RF floor shows an anomaly—check first"
+        }
+      },
       "meta": {
         "title": "YSOP Integrated Management Platform",
         "description": "YSOP integrates access control, utilities, safety systems, and operations with real-time alerts, automated workflows, and auditable reports for communities and smart buildings."
@@ -141,7 +159,22 @@
       "shortTitle": "YSOS",
       "title": "YSOS Construction Site Integrated Platform",
       "subtitle": "One platform for people, vehicles, environment, and video—simpler, more reliable site management",
+      "hero_title": "From entry to wrap-up, see the site at a glance",
+      "hero_subtitle": "Check on-site headcount, access, environmental readings, and camera feeds from one platform for construction teams.",
       "tagline": "Four modules on one platform with cross-system event search—from field data to management decisions",
+      "work_scenario": {
+        "heading": "Before wrap-up: how many people are still on site?",
+        "steps": [
+          "Start with on-site headcount",
+          "When you need to verify movement, check the access log",
+          "Compare entry and exit counts if needed"
+        ],
+        "annotations": {
+          "on_site": "On-site count: confirm who remains before wrap-up",
+          "entry_exit": "Entry and exit counts for comparison",
+          "access_log": "Right-side log for access details"
+        }
+      },
       "meta": {
         "title": "YSOS Construction Site Integrated Platform",
         "description": "YSOS integrates people counting, vehicle management, environmental monitoring, and video surveillance with real-time alerts and auditable reports for construction sites."

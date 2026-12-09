@@ -25,9 +25,35 @@ export const usePlatformProduct = (slug) => {
 	}));
 
 	const hero = computed(() => ({
-		title: t(`${i18nKey}.title`),
-		subtitle: t(`${i18nKey}.subtitle`)
+		title: t(`${i18nKey}.hero_title`),
+		subtitle: t(`${i18nKey}.hero_subtitle`)
 	}));
+
+	const workScenario = computed(() => {
+		const scenario = product.workScenario;
+		if (!scenario) return null;
+
+		return {
+			heading: t(`${i18nKey}.work_scenario.heading`),
+			steps: listI18nItems(tm, `${i18nKey}.work_scenario.steps`, (index) =>
+				t(`${i18nKey}.work_scenario.steps.${index}`)
+			),
+			image: scenario.image,
+			note: t("platform.work_scenario_note"),
+			annotations: scenario.annotations.map((annotation, index) => ({
+				id: annotation.id,
+				index: index + 1,
+				top: annotation.top,
+				left: annotation.left,
+				label: t(`${i18nKey}.work_scenario.annotations.${annotation.id}`)
+			}))
+		};
+	});
+
+	const contactQuery = product.contactQuery;
+
+	const demoCta = computed(() => t("platform.demo_cta"));
+	const backToPlatforms = computed(() => t("platform.back_to_platforms"));
 
 	const overview = computed(() => ({
 		title: t(`${i18nKey}.overview.title`),
@@ -166,6 +192,10 @@ export const usePlatformProduct = (slug) => {
 		product,
 		meta,
 		hero,
+		workScenario,
+		contactQuery,
+		demoCta,
+		backToPlatforms,
 		overview,
 		overviewHighlights,
 		moduleGroups,

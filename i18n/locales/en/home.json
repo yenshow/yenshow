@@ -95,9 +95,9 @@
     },
     "intro": {
       "experience": {
-        "title": "From entrance to control room",
-        "description": "Pick a floor to preview how parking, access and CCTV connect.",
-        "hub_link": "Explore the interactive center",
+        "title": "How on-site systems connect",
+        "description": "Pick a floor to preview how parking, access, and CCTV work together—then open the full demo.",
+        "hub_link": "Open interactive demo",
         "select_zone": "Choose a building area",
         "select_scenario": "Choose a scenario",
         "sequence": "Event sequence",
@@ -160,7 +160,57 @@
         }
       },
       "yscp": {
+        "heading": "Services and integration offerings",
+        "name": "YSCentral Professional (YSCP)",
         "title": "YSCentral Professional",
+        "lead": "From entrances and video to equipment alerts, Yenshow plans integration items around your site needs. Choose a management platform by venue below.",
+        "groups": {
+          "video": {
+            "title": "Video & monitoring",
+            "purpose": "During rounds or incident response, see which views and analytics matter.",
+            "items": {
+              "cctv": "CCTV video",
+              "cctv_aria": "Open CCTV interactive estimator",
+              "analytics": "Intelligent analytics"
+            }
+          },
+          "access": {
+            "title": "Access & vehicle management",
+            "purpose": "Map entrances and connect face access, LPR, visitors, and intercom.",
+            "items": {
+              "face": "Face access",
+              "face_aria": "Open face access interactive planner",
+              "parking": "LPR & parking",
+              "parking_aria": "Open LPR and parking",
+              "visitor": "Smart visitors",
+              "visitor_aria": "Open visitor management",
+              "intercom": "Video intercom",
+              "intercom_aria": "Open video intercom",
+              "attendance": "Attendance"
+            }
+          },
+          "equipment": {
+            "title": "Equipment & alerts",
+            "purpose": "Centralize equipment status, environmental readings, and alarms for duty checks.",
+            "items": {
+              "status": "Equipment status",
+              "status_aria": "Go to YSOP platform page",
+              "environment": "Environmental monitoring",
+              "environment_aria": "Go to YSOS platform page",
+              "alarm": "Alarms",
+              "alarm_aria": "Go to YSOP platform page"
+            }
+          },
+          "presentation": {
+            "title": "Management & presentation",
+            "purpose": "Aggregate operator data and show the right information on site displays.",
+            "items": {
+              "platform": "Central management platform",
+              "platform_aria": "Open central platform interactive",
+              "signage": "Digital signage"
+            }
+          }
+        },
         "tags": {
           "integration": "Integrity",
           "security": "Security",
@@ -179,19 +229,21 @@
         }
       },
       "platforms": {
-        "heading": "Building and site management platforms",
-        "subheading": "YSOP supports building and community operations. YSOS is designed for active construction sites.",
+        "heading": "Choose a platform by venue",
+        "subheading": "Property and communities use YSOP. Construction sites use YSOS. Open a product page to see the screens used on duty or before wrap-up.",
         "ysop": {
+          "field": "Buildings & communities",
           "badge": "Smart Building",
           "title": "YSOP",
-          "description": "Manage building access, utilities and safety alerts in one place for day-to-day property operations.",
-          "cta": "Explore YSOP"
+          "description": "Built for property, facilities, and security teams. Check access and monitor connected utilities and safety alerts in one place.",
+          "cta": "View building scenarios"
         },
         "ysos": {
+          "field": "Construction sites",
           "badge": "Smart Construction",
           "title": "YSOS",
-          "description": "Track site access, vehicles, environmental readings and camera feeds in one place.",
-          "cta": "Explore YSOS"
+          "description": "Built for site and construction teams. Confirm who is on site, and review access, environment readings, and camera feeds.",
+          "cta": "View site scenarios"
         }
       },
       "services": {

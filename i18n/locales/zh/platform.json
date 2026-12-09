@@ -10,6 +10,9 @@
     "poc_cta": {
       "contact_label": "預約示範與 POC 評估"
     },
+    "demo_cta": "預約展示",
+    "back_to_platforms": "返回平台選擇",
+    "work_scenario_note": "截圖中的數字與狀態為畫面示例。",
     "external_link_label": "前往平台",
     "external_link_aria": "前往 {name} 線上平台（新分頁開啟）",
     "features": {
@@ -36,7 +39,22 @@
       "shortTitle": "YSOP",
       "title": "YSOP 中央管理平台",
       "subtitle": "整合門禁管制、水電設施、安全相關，讓社區營運更簡單、可靠",
+      "hero_title": "值班時，掌握大樓的人車、設備與告警",
+      "hero_subtitle": "將人車進出、水電設備狀態與安全告警集中呈現，讓物業團隊在巡查、接獲通報或交班時查得到資料。",
       "tagline": "四模組同平台，事件可跨類交叉檢索，從現場數據到管理決策一氣呵成",
+      "work_scenario": {
+        "heading": "值班時，哪個設備需要確認？",
+        "steps": [
+          "先看樓層平面上的設備狀態標記",
+          "再到監控中心比對各樓層狀態",
+          "發現異常樓層後，確認運轉與水位資訊"
+        ],
+        "annotations": {
+          "floor_markers": "平面圖標記：B1F 揚水狀態正常",
+          "monitor_panel": "監控中心：依樓層查看設備狀態",
+          "rf_alert": "RF 樓層顯示異常，優先確認"
+        }
+      },
       "meta": {
         "title": "YSOP 中央管理平台",
         "description": "YSOP 中央管理平台，整合門禁管制、水電設施、安全相關，提供即時告警、聯動處置與可追溯報表，適用社區與智慧建築營運。"
@@ -141,7 +159,22 @@
       "shortTitle": "YSOS",
       "title": "YSOS 工地管理平台",
       "subtitle": "一套平台整合人流、車輛、環境、影像，讓工地管理更簡單、可靠",
+      "hero_title": "進場、巡查到收工，掌握工地現況",
+      "hero_subtitle": "集中查看在場人數、人車進出、環境監測與監控影像，讓工務團隊從同一平台確認現場狀況。",
       "tagline": "四模組同平台，事件可跨類交叉檢索，從現場數據到管理決策一氣呵成",
+      "work_scenario": {
+        "heading": "收工前，還有多少人在場？",
+        "steps": [
+          "先看在場人數",
+          "要核對進出情況時，再查右側紀錄",
+          "必要時對照進場與出場人數"
+        ],
+        "annotations": {
+          "on_site": "在場人數：收工前先確認還有多少人",
+          "entry_exit": "進場／出場人數對照",
+          "access_log": "右側進出紀錄可核對細節"
+        }
+      },
       "meta": {
         "title": "YSOS 工地管理平台",
         "description": "YSOS 工地管理平台，整合人流統計、車輛管理、環境品質與影像監控，提供即時告警與可追溯報表，適用工地現場智慧化管理。"

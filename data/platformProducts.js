@@ -7,6 +7,14 @@ export const platformProducts = {
 		accent: "from-blue-600 to-cyan-500",
 		accentSolid: "bg-blue-600",
 		textAccent: "text-blue-600",
+		workScenario: {
+			image: "/YSOP/ysop_drainage.png",
+			annotations: [
+				{ id: "floor_markers", top: "42%", left: "28%" },
+				{ id: "monitor_panel", top: "28%", left: "72%" },
+				{ id: "rf_alert", top: "62%", left: "78%" }
+			]
+		},
 		moduleGroups: [
 			{
 				id: "access_control",
@@ -41,6 +49,14 @@ export const platformProducts = {
 		accent: "from-emerald-600 to-green-500",
 		accentSolid: "bg-emerald-600",
 		textAccent: "text-emerald-600",
+		workScenario: {
+			image: "/YSOS/ysos_home.png",
+			annotations: [
+				{ id: "on_site", top: "38%", left: "48%" },
+				{ id: "entry_exit", top: "32%", left: "38%" },
+				{ id: "access_log", top: "48%", left: "82%" }
+			]
+		},
 		moduleGroups: [
 			{
 				id: "people_counting",
