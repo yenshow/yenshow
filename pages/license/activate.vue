@@ -54,6 +54,7 @@
 
 <script setup>
 import { ref, computed, h, defineComponent } from "vue";
+import { buildQuotaSummary } from "~/utils/licenseQuota";
 
 const { public: publicConfig } = useRuntimeConfig();
 const apiBaseUrl = publicConfig.apiBaseUrl;
@@ -66,12 +67,36 @@ usePageSeo({
 	noindex: true
 });
 
-/** 與後端 License feature keys 對齊（見 i18n platform.features） */
+/** 與 YenShow 授權目錄 feature keys 對齊（見 i18n platform.features） */
 const getFeatureLabel = (key) => t(`platform.features.${key}`, key);
 
 const getProfileLabel = (profile) => {
 	if (!profile) return "";
 	return t(`licenseActivate.profiles.${profile}`, profile);
+};
+
+/** 將授權配額整理成畫面文字：共用點數、設備台數、舊格式點數 */
+const buildQuotaLines = ({ features, quotas, isExtension }) => {
+	const { pool, devices, legacyPoints, legacyUnlimited } = buildQuotaSummary({ features, quotas, isExtension });
+	const legacyTag = t("licenseActivate.legacyTag");
+	const lines = [];
+
+	if (pool) {
+		const poolLabel = pool.isExtension ? t("licenseActivate.poolExtensionLabel") : t("licenseActivate.poolMainLabel");
+		lines.push(`${poolLabel}: ${t("licenseActivate.pointsValue", { count: pool.points })}`);
+	}
+	devices.forEach(({ key, count }) => {
+		lines.push(`${getFeatureLabel(key)}: ${t("licenseActivate.devicesValue", { count })}`);
+	});
+	legacyPoints.forEach(({ key, points }) => {
+		const label = key === "elevator" ? t("licenseActivate.elevatorLegacyPointsLabel") : getFeatureLabel(key);
+		lines.push(`${label}: ${t("licenseActivate.pointsValue", { count: points })}（${legacyTag}）`);
+	});
+	legacyUnlimited.forEach((key) => {
+		lines.push(`${getFeatureLabel(key)}: ${t("licenseActivate.unlimitedLegacy")}`);
+	});
+
+	return lines;
 };
 
 const StepHeader = defineComponent({
@@ -136,6 +161,19 @@ const ResultDisplay = defineComponent({
 						h("div", { class: "mt-3 flex flex-wrap gap-1.5 items-center" }, [
 							h("span", { class: "text-base font-medium mr-1" }, `${t("licenseActivate.featuresLabel")}:`),
 							...props.result.features.map((f) => h("span", { class: "px-2 py-0.5 rounded text-base bg-green-100 text-green-700", key: f }, getFeatureLabel(f)))
+						])
+					);
+				}
+				const quotaLines = buildQuotaLines(props.result);
+				if (quotaLines.length) {
+					children.push(
+						h("div", { class: "mt-3" }, [
+							h("p", { class: "text-base font-medium mb-1" }, `${t("licenseActivate.quotasLabel")}:`),
+							h(
+								"ul",
+								{ class: "list-disc pl-5 space-y-0.5 text-base" },
+								quotaLines.map((line) => h("li", { key: line }, line))
+							)
 						])
 					);
 				}
@@ -271,6 +309,7 @@ const handleSubmit = async () => {
 			title: t("licenseActivate.successTitle"),
 			message: t("licenseActivate.successMessage"),
 			features: data.features || [],
+			quotas: data.quotas || null,
 			deploymentProfile: data.deploymentProfile || null,
 			isExtension: Boolean(data.isExtension)
 		};

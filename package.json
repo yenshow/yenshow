@@ -12,7 +12,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "test:interactive": "node --test tests/interactive/model.test.mjs"
+    "test:interactive": "node --test tests/interactive/model.test.mjs",
+    "test:license": "node --test tests/license/licenseQuota.test.mjs"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-vue": "^0.10.7",
